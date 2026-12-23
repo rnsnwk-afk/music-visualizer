@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Образцы картин</title><style>body{margin:20px;background:#17141f;color:#fff;font:16px system-ui;display:flex;flex-wrap:wrap;gap:16px}figure{margin:0}</style></head>
+<body><script type="module">
+// Рисует девять образцов для вкладки «Картина» с выдуманной музыкой. Готовые лежат в папке pictures.
+import { createRenderer } from '../render.js';
+import { SCENES } from '../scenes.js';
+import { PALETTES } from '../palettes.js';
+import { createAnalysis, pretend } from '../analysis.js';
+const W = 416, H = 248, dress = { ring: 0, city: 1, hills: 5, silk: 3, sphere: 6, echo: 5, tunnel: 0, aurora: 6, cubes: 0 };
+for (const key in SCENES) {
+  const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H }), render = createRenderer(canvas), a = createAnalysis(), wave = new Float32Array(512);
+  const near = ['ring', 'echo', 'sphere'].includes(key), look = { palette: PALETTES[dress[key]], middle: [W / 2, H / 2 + (key === 'cubes' ? -10 : 0)], unit: H * (near ? 1 : 1.3), bloom: 0.7 };
+  for (let i = 0; i < 150; i++) {
+    a.take(pretend(i / 24, 1.02), 1 / 24);
+    for (let q = 0; q < 512; q++) wave[q] = 0.32 * Math.sin(q * 0.098) * Math.sin(q * 0.021 + i * 0.3);
+    render.push(a, wave, 1 / 30);
+    if (key === 'echo' ? i > 60 : i === 149) render.draw(key, look, 1);
+  }
+  const img = new Image(), box = document.createElement('figure');
+  img.src = canvas.toDataURL();
+  img.id = key;
+  box.append(img, Object.assign(document.createElement('figcaption'), { textContent: SCENES[key].name }));
+  document.body.append(box);
+  await new Promise((r) => setTimeout(r, 30));
+}
+document.body.dataset.done = 1;
+</script></body></html>

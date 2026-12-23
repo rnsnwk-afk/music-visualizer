@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Пульс — музыка, которую видно</title>
+<meta name="claude:search" content="Визуализатор музыки в браузере: откройте свои файлы или включите микрофон, и звук станет картиной. Девять картин на видеокарте, смена на удар, тёмные палитры, обложки из файлов, запись видео со звуком. Внутри три собственные мелодии, музыка никуда не отправляется.">
+<meta name="description" content="Включите свой трек, и он станет картиной: кольцо, ночной город, неоновые горы, северное сияние и ещё пять.">
+<meta property="og:title" content="Пульс — музыка, которую видно">
+<meta property="og:description" content="Включите свой трек, и он станет картиной: кольцо, ночной город, неоновые горы, северное сияние и ещё пять.">
+<meta name="theme-color" content="#0c0a12">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Tektur:wght@600&display=swap">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main class="view">
+<canvas aria-label="Картина музыки: касание прячет и возвращает кнопки, взмах меняет картину"></canvas>
+<header class="top"><h1>Пульс</h1>
+<button type="button" class="ib" id="dice" data-icon="shuffle" aria-label="Другая картина"></button>
+<button type="button" class="ib" id="wide" data-icon="expand" aria-label="На весь экран"></button>
+<button type="button" class="ib" id="full" data-icon="eye" aria-label="Спрятать кнопки"></button></header>
+<p class="hint">Включите мелодию или откройте свой трек</p>
+<section class="play" aria-label="Проигрыватель">
+<div class="line"><span class="pic" data-icon="music"></span><p><strong></strong><span class="who"></span></p>
+<button type="button" class="ib" id="prev" data-icon="skip" aria-label="Предыдущая"></button><button type="button" class="ib" id="play" aria-label="Играть"></button><button type="button" class="ib" id="next" data-icon="skip" aria-label="Следующая"></button></div>
+<div class="seek"><span class="now">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="Место в песне"><span class="end"></span></div><span class="bpm"></span>
+</section>
+<div class="drop" aria-hidden="true">Отпустите, и музыка зазвучит</div>
+</main>
+<aside class="panel" aria-label="Настройки"></aside>
+<script type="module" src="app.js"></script>
+</body>
+</html>
